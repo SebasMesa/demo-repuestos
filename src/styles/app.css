@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: light;
+    /* Tokens oficiales de la demo — Claro (sección 7.1, contrastes >= 5,6:1) */
+    --bg: #F5F6F4;
+    --surface: #FFFFFF;
+    --surface-2: #EEF0ED;
+    --ink: #14181B;
+    --ink-2: #56605F;
+    --line: #DDE1DE;
+    --accent: #0B5563;
+    --accent-fg: #FFFFFF;
+    --accent-soft: #E3EEF0;
+    --ok: #1F6B3A;
+    --ok-bg: #E4F2E8;
+    --warn: #8A5200;
+    --warn-bg: #FBF0DC;
+    --bad: #A32A22;
+    --bad-bg: #FBE9E7;
+
+    /* Radios y curvas */
+    --radius-control: 6px;
+    --radius-surface: 10px;
+    --radius: 6px;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+
+    /* Puente hacia utilidades semánticas Tailwind */
+    --background: var(--bg);
+    --foreground: var(--ink);
+    --card: var(--surface);
+    --card-foreground: var(--ink);
+    --popover: var(--surface);
+    --popover-foreground: var(--ink);
+    --primary: var(--accent);
+    --primary-foreground: var(--accent-fg);
+    --secondary: var(--surface-2);
+    --secondary-foreground: var(--ink);
+    --muted: var(--surface-2);
+    --muted-foreground: var(--ink-2);
+    --accent-foreground: var(--accent);
+    --destructive: var(--bad);
+    --destructive-foreground: #FFFFFF;
+    --border: var(--line);
+    --input: var(--line);
+    --ring: var(--accent);
+
+    --success: var(--ok);
+    --success-foreground: #FFFFFF;
+    --warning: var(--warn);
+    --warning-foreground: #FFFFFF;
+    --danger: var(--bad);
+    --danger-foreground: #FFFFFF;
+  }
+
+  .dark {
+    color-scheme: dark;
+    /* Tokens oficiales de la demo — Oscuro (todos los pares medidos >= 5,68:1) */
+    --bg: #0F1315;
+    --surface: #171C1F;
+    --surface-2: #1F262A;
+    --ink: #EEF1EF;
+    --ink-2: #A3B0AE;
+    --line: #2D373C;
+    --accent: #4FB4C6;
+    --accent-fg: #071A1E;
+    --accent-soft: #153137;
+    --ok: #72D697;
+    --ok-bg: #132A1D;
+    --warn: #F0BA5A;
+    --warn-bg: #2C2110;
+    --bad: #F58A80;
+    --bad-bg: #321817;
+
+    --destructive-foreground: #140808;
+    --success-foreground: #07190E;
+    --warning-foreground: #1A1104;
+    --danger-foreground: #140808;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior: none;
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  /* Controles nativos en móvil sin delay de 300ms ni selección accidental */
+  button,
+  a,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+
+  button,
+  [role='button'] {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Evita la X azul duplicada del navegador en inputs de búsqueda (usamos botón accesible propio) */
+  input[type='search']::-webkit-search-cancel-button,
+  input[type='search']::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  /* Evita el auto-zoom de iOS Safari en campos de formulario */
+  @media (max-width: 899px), (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: 16px !important;
+    }
+  }
+
+  /* Alineación numérica tabular en IBM Plex Sans (nunca monoespaciada para dinero) */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Micro-respuesta táctil en 120ms, solo transform (evita destellos al cambiar tema) */
+  button:not(:disabled) {
+    transition-property: transform;
+    transition-duration: 120ms;
+    transition-timing-function: var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    button:not(:disabled):hover,
+    a:hover {
+      transition-property: transform, background-color, border-color, color;
+      transition-duration: 140ms;
+      transition-timing-function: var(--ease-out);
+    }
+  }
+
+  button:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}
+
+/* Hoja inferior móvil: superficie sólida sube por transform (sin transparencia intermedia) */
+.mobile-sheet-backdrop {
+  animation: sheetFadeIn 160ms var(--ease-out);
+}
+
+.mobile-sheet-panel {
+  animation: sheetSlideUp 200ms var(--ease-sheet);
+  overscroll-behavior: contain;
+}
+
+.tour-card-enter {
+  animation: tourCardIn 180ms var(--ease-out);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes sheetFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheetSlideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes tourCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  button:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .printable-receipt,
+  .printable-receipt * {
+    visibility: visible !important;
+  }
+
+  .printable-receipt {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #14181b !important;
+    overflow: visible !important;
+  }
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent-soft);
+  --color-accent-foreground: var(--accent);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
